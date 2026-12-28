@@ -418,3 +418,196 @@ footer a {
     margin-top: 4px;
   }
 }
+.simple {
+  background: #eeedf5;
+  border-left: 3px solid var(--action);
+  padding: 18px 21px;
+}
+.simple h3 {
+  font: 600 19px var(--sans);
+  margin: 5px 0;
+}
+.simple p,
+.simple li,
+.compare p {
+  font: 14px/1.55 var(--sans);
+  color: var(--muted);
+}
+.two-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 12px 0;
+}
+.two-sides h4 {
+  font: 600 14px var(--sans);
+  margin: 0 0 4px;
+}
+.two-sides ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.two-sides li + li {
+  margin-top: 4px;
+}
+.simple a {
+  font: 600 13px var(--sans);
+}
+.compare #pick {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+}
+.pick-fields,
+.compare #choices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pick-fields label,
+.compare legend {
+  font: 600 13px var(--sans);
+  color: var(--muted);
+}
+.pick-fields select {
+  display: block;
+  background: white;
+  border: 1px solid #abb0b9;
+  padding: 8px;
+  color: var(--ink);
+  margin-top: 4px;
+  border-radius: 3px;
+}
+.compare fieldset {
+  padding: 0;
+  border: 0;
+  margin: 16px 0;
+}
+.compare legend {
+  margin-bottom: 8px;
+}
+.compare #choices label {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.compare #choices label:has(:checked) {
+  border-color: var(--action);
+  background: #efedf8;
+}
+.compare #choices small,
+.matrix small {
+  display: block;
+}
+.compare input {
+  accent-color: var(--action);
+}
+.compare #go {
+  background: var(--action);
+  border: 0;
+  border-radius: 3px;
+  color: white;
+  font-weight: bold;
+  padding: 10px 16px;
+}
+.compare #go:disabled {
+  opacity: 0.45;
+}
+.matrix {
+  overflow-x: auto;
+  margin: 14px 0;
+  background: white;
+}
+.matrix table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.matrix td,
+.matrix th {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 12px;
+  min-width: 145px;
+  max-width: 300px;
+}
+.matrix thead {
+  background: #e8e7ef;
+}
+.matrix tbody th {
+  font-weight: 550;
+  background: #f3f3f3;
+}
+.compare .footnote,
+.stories span {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+.compare .message {
+  padding: 12px;
+  background: #eeedf5;
+  margin: 10px 0;
+}
+.stories {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.stories li {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.stories a {
+  font: 600 16px var(--sans);
+  text-decoration: none;
+}
+.stories a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .two-sides {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    gap: 3px 20px;
+    padding-top: 9px;
+  }
+  .product-nav {
+    width: 100%;
+    margin-left: 0;
+    gap: 20px;
+  }
+  .product-nav a {
+    padding: 8px 0;
+  }
+  .product-nav a[aria-current] {
+    padding: 8px 0 5px;
+  }
+  .compare #choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .compare #choices label {
+    padding: 6px;
+    min-width: 0;
+  }
+  .matrix th,
+  .matrix td {
+    min-width: 132px;
+  }
+  .compare #pick,
+  .simple {
+    padding: 14px;
+  }
+}

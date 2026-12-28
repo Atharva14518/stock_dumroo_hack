@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import research from "../api/research.mjs";
+import news from "../api/news.mjs";
 import search from "../api/search.mjs";
 const root = fileURLToPath(new URL("../public/", import.meta.url));
 const types = {
@@ -19,9 +20,11 @@ http
   .createServer(async (req, res) => {
     try {
       const url = new URL(req.url, "http://localhost");
-      const handler = { "/api/research": research, "/api/search": search }[
-        url.pathname
-      ];
+      const handler = {
+        "/api/news": news,
+        "/api/research": research,
+        "/api/search": search,
+      }[url.pathname];
       if (typeof handler === "function") {
         req.query = Object.fromEntries(url.searchParams);
         res.status = (n) => {

@@ -4,8 +4,9 @@ Free US and NSE stock lookup with timestamped market quotes, daily-close decisio
 **Production:** https://signal-ledger-dumroo.vercel.app
 
 ## Run
-Use Node 22 or later. The scanner needs internet access to Yahoo Finance. There are no package installs or build steps.
+Use Node 22 or later. The scanner needs internet access to Yahoo Finance. Install the RSS parser before starting the local server.
 
+    npm ci
     node scripts/dev.mjs
 
 Open http://localhost:8000. With Node 20+ run the accounting, chronology and future-data regression checks and regenerate the backtest report:
@@ -28,3 +29,6 @@ Search for a company, select its exchange and inspect the quote time, daily conc
 
 ## Data
 Plotly's [daily stock price snapshot](https://github.com/plotly/datasets/blob/master/stockdata.csv) contains MSFT, IBM, SBUX, AAPL and a GSPC index column. Downloaded directly from the raw CSV. Prices are used as supplied. Source adjustment details are undocumented. The 2,306 dates span 2007-01-03 through 2016-03-01. Historical scope is intentional. The four stocks are independent experiments, never a simultaneous portfolio. The selected survivor universe, daily close execution, and single holdout limit inference. Fees model 10 basis points per side, with no separate spread or market-impact model.
+
+## Beginner view and peer comparisons
+The scanner translates the same five votes into reasons to consider a stock or wait. Compare stocks offers curated groups of two to four US or NSE companies. Price changes use the same 21 shared adjusted closes. Yahoo Finance supplies ticker-tagged headlines and The Economic Times supplies additional company and industry headlines for India. The seven-day news window is informational and independent of the trading signal.

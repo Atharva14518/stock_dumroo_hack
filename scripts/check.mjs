@@ -84,3 +84,48 @@ assert.deepEqual(
   simulate(renamed, "EXAMPLE", split, rows.length - 1, -1, basket),
   simulate(rows, "MSFT", split, rows.length - 1),
 );
+
+const { explain } = await import("../public/plain-language.mjs");
+for (const [score, expected] of [
+  [0, "hold off"],
+  [2, "hold off"],
+  [3, "wait"],
+  [4, "consider"],
+  [5, "consider"],
+]) {
+  const d = {
+    index: "S&P 500",
+    stale: false,
+    f: {
+      score,
+      enter: score >= 4,
+      values: [0.1, 0.02, 3, 0.3, 0.04],
+      votes: Array.from({ length: 5 }, (_, i) => i < score),
+    },
+  };
+  const summary = explain(d);
+  assert.equal(summary.good.length, score);
+  assert.equal(summary.bad.length, 5 - score);
+  assert.ok(summary.action.includes(expected));
+  assert.ok(explain({ ...d, stale: true }).action.includes("newer"));
+}
+const { matchIndian, mergeNews, safeLink, recent } = await import(
+  "../lib/news.mjs"
+);
+assert.equal(safeLink("javascript:bad"), null);
+assert.equal(recent(Date.now() - 8 * 86400000), false);
+const matched = matchIndian(
+  [
+    { title: "Infosys shares rise", time: 1 },
+    { title: "IT stocks rise", time: 2 },
+    { title: "Unrelated business news", time: 3 },
+  ],
+  [["INFY.NS", "Infosys"]],
+  "IT services",
+);
+assert.deepEqual(
+  matched.map((s) => s.symbols),
+  [["INFY.NS"], []],
+);
+assert.equal(mergeNews([...matched, ...matched]).length, 2);
+console.log("Passed beginner verdicts and news matching checks.");

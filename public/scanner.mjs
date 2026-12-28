@@ -1,3 +1,5 @@
+import { explain } from "./plain-language.mjs";
+import { groupFor } from "./peer-groups.mjs";
 const $ = (id) => document.getElementById(id);
 const esc = (v) =>
   String(v).replace(
@@ -328,6 +330,17 @@ function draw(d) {
     dateStyle: "medium",
     timeStyle: "short",
   });
+  const plain = explain(d);
+  const reasons = (items, empty) =>
+    items.length
+      ? "<ul>" +
+        items
+          .slice(0, 2)
+          .map((text) => "<li>" + esc(text) + "</li>")
+          .join("") +
+        "</ul>"
+      : "<p>" + empty + "</p>";
+  const plainSection = `<section class="section simple"><div class="section-head"><h2>In plain English</h2><small>For a first-time buyer</small></div><h3>${esc(plain.action)}</h3><p>${esc(plain.why)}</p><div class="two-sides"><div><h4>What looks encouraging?</h4>${reasons(plain.good, "None of the five checks showed an encouraging sign at this close.")}</div><div><h4>Why might I wait?</h4>${reasons(plain.bad, "All five checks passed. Even then, a price rise is uncertain and the stock can still lose money.")}</div></div><a href="/compare.html${groupFor(d.symbol) ? "?stock=" + encodeURIComponent(d.symbol) : ""}">Compare ${groupFor(d.symbol) ? "similar stocks" : "stocks by industry"} →</a></section>`;
   const sim = d.replay;
   const ticks = Array.from({ length: 6 }, (_, i) => {
     const angle = (Math.PI * i) / 5,
@@ -366,7 +379,7 @@ function draw(d) {
   $("result").innerHTML =
     `<div class="grid"><section class="card instrument"><div class="tools"><div><span class="symbol">${esc(d.symbol)}</span><small>${esc(d.exchange)} · ${esc(d.currency)}</small></div><button class="quiet" id="refresh">↻ Refresh</button></div><h2>${esc(d.name)}</h2><div class="quote-line"><b class="price">${fmt(d.quote, d.currency)}</b>${change}</div><p class="meta">${esc(instant)} · ${esc(d.timezone)} · May be delayed</p><a class="mobile-verdict" href="#decision">Daily signal <b>${verdict} ↓</b></a><div class="chart-tools"><b>Price &amp; volume</b><div class="ranges">${periods}</div></div><div id="plot" tabindex="0" aria-label="Price history. Use left and right arrows to inspect daily closes."></div><div class="legend"><span id="point"></span></div></section>
   <section class="card decision" id="decision"><small>Daily entry signal</small><h2>${verdict}</h2><p>${esc(reasoning)}</p><div class="scorebox">${dial}<div><b>${f.score} of 5 factors pass</b><span class="meta">Close of ${esc(d.asOf)}</span></div></div><small>What changes the call?</small><p class="review">${esc(review)}</p><div class="riskline"><span>Modeled stop distance<br>Gaps can exceed this level.</span><b>${(100 * f.stop).toFixed(2)}%</b></div></section></div>
-  <section class="section"><div class="section-head"><h2>Factor evidence</h2><small>Latest aligned close · ${esc(d.asOf)}</small></div><div class="facts">${evidence.map(([name, val, note], i) => `<article class="fact"><h3>${esc(name)}</h3><strong>${esc(val)}</strong><p>${esc(note)}</p><small class="${f.votes[i] ? "pass" : "miss"}">${f.votes[i] ? "✓ Pass" : "− Miss"}</small></article>`).join("")}</div></section>${summary}
+  ${plainSection}<section class="section"><div class="section-head"><h2>Factor evidence</h2><small>Latest aligned close · ${esc(d.asOf)}</small></div><div class="facts">${evidence.map(([name, val, note], i) => `<article class="fact"><h3>${esc(name)}</h3><strong>${esc(val)}</strong><p>${esc(note)}</p><small class="${f.votes[i] ? "pass" : "miss"}">${f.votes[i] ? "✓ Pass" : "− Miss"}</small></article>`).join("")}</div></section>${summary}
   <p class="meta section">Source: <a href="https://finance.yahoo.com/quote/${encodeURIComponent(d.symbol)}/">Yahoo Finance ↗</a> · Quotes checked every minute while visible. Signals use adjusted closes shared by the stock, index and three reference stocks. Chart shows reported closes.</p>`;
   document
     .querySelectorAll("[data-s]")

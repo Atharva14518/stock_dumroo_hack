@@ -1,0 +1,7 @@
+{
+  "name": "signal-ledger",
+  "private": true,
+  "dependencies": {
+    "sax": "1.4.3"
+  }
+}
