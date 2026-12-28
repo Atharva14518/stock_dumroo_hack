@@ -1,6 +1,6 @@
 # Signal Ledger | historical backtest
 
-Initial capital $10,000 for each independent simulation. Target 1% per calendar month, including partial months. Closing-price fills lag signals by one session. A 0.10% cost applies on both sides. The stock benchmark invests the entire account. The strategy caps exposure at 50%.
+Initial capital $10,000 for each independent simulation. Target 1.00% per calendar month, including partial months. Closing-price fills lag signals by one session. A 0.10% cost applies on both sides. The stock benchmark invests the entire account. The strategy caps exposure at 50%.
 
 Source: https://github.com/plotly/datasets/blob/master/stockdata.csv
 

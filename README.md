@@ -17,10 +17,11 @@ Open http://localhost:8000. With Node 20+ run the accounting, chronology and fut
 Select MSFT and Final holdout. Read the strategy alongside buy-and-hold. Drag the date slider back to an entry and inspect the five votes. Open Factor lab to remove each vote, then Trade ledger for actual fills, costs, target misses and CSV. Switch to another stock to see the same rules applied again.
 
 ## Code and submission
-- public/engine.mjs contains factor calculations, thresholds, sizing, cost accounting and drawdown lock. Set the monthly target in policy.target and update the displayed target labels if changing it.
+- public/engine.mjs contains factor calculations, thresholds, sizing, cost accounting and drawdown lock. Set the monthly target in policy.target and regenerate the report after changing rules.
 - public/app.mjs renders replay, benchmark, ablations and journal in the browser.
+- [Narrated product demo](https://signal-ledger-dumroo.vercel.app/demo.mp4)
 - [Full report](public/report.md) includes every monthly period and removal test across all four stocks.
-- [One-page design and AI log](https://signal-ledger-dumroo.vercel.app/design.html)
+- [One-page design and AI log](https://signal-ledger-dumroo.vercel.app/design.pdf)
 - Vercel serves public/ and connects to this repository. Production branch is main.
 
 ## Data
