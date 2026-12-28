@@ -3,53 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0c1b19" />
+    <meta name="theme-color" content="#f8f8f6" />
     <title>Signal Ledger · Stock research terminal</title>
     <link rel="stylesheet" href="/terminal.css" />
+    <link rel="stylesheet" href="/workspace.css" />
   </head>
   <body>
-    <header>
-      <a class="brand" href="/"
-        ><span class="logo" aria-hidden="true">▥</span> Signal Ledger</a
+    <header class="topbar">
+      <a class="identity" href="/" aria-label="Signal Ledger home"
+        ><span class="monogram" aria-hidden="true"><i></i><i></i><i></i></span
+        >Signal Ledger</a
       >
-      <nav>
-        <a class="active" href="/">Stock scanner</a
-        ><a href="/replay.html#desk">Backtest lab ↗</a>
-      </nav>
+      <div class="product-nav" aria-label="Workspace">
+        <a href="/" aria-current="page">Stock scanner</a
+        ><a href="/replay.html#desk">Backtest lab</a>
+      </div>
+      <a class="guide" href="/replay.html#method">Methodology ↗</a>
     </header>
-    <main>
-      <div class="intro">
+    <main class="workspace">
+      <div class="workhead">
         <div>
-          <small>EQUITY RESEARCH &nbsp; / &nbsp; US + INDIA</small>
-          <h1>Stock scanner<span>.</span></h1>
+          <h1>Stock scanner</h1>
+          <p>Equity research across the US and India.</p>
         </div>
-        <p>
-          Look up a company. See its price, the case for entry, and what could
-          change the call.
-        </p>
+        <section class="searchbar">
+          <form id="search">
+            <span class="glass" aria-hidden="true"></span
+            ><input
+              type="search"
+              id="query"
+              aria-label="Company name or stock ticker"
+              autocomplete="off"
+              placeholder="Company name or ticker"
+            /><button>Analyze <span>→</span></button>
+          </form>
+          <div id="matches" hidden></div>
+        </section>
       </div>
-      <section class="searchbar">
-        <form id="search">
-          <span class="glass" aria-hidden="true"></span
-          ><input
-            type="search"
-            id="query"
-            aria-label="Company name or stock ticker"
-            autocomplete="off"
-            placeholder="Search a company or ticker, e.g. Infosys or NVDA"
-          /><button>Analyze stock <span>↗</span></button>
-        </form>
-        <div id="matches" hidden></div>
-      </section>
-      <div class="quick">
-        <small>QUICK LOOK</small><button data-s="RELIANCE.NS">Reliance</button
-        ><button data-s="NVDA">NVIDIA</button
-        ><button data-s="AAPL">Apple</button
-        ><button data-s="INFY.NS">Infosys</button
-        ><button data-s="HDFCBANK.NS">HDFC Bank</button>
+      <div class="workspace-grid">
+        <aside class="rail">
+          <h2>Quick lookup</h2>
+          <div class="quick">
+            <button data-s="RELIANCE.NS">
+              <b>Reliance</b><span>RELIANCE.NS · NSE</span></button
+            ><button data-s="NVDA">
+              <b>NVIDIA</b><span>NVDA · NASDAQ</span></button
+            ><button data-s="AAPL">
+              <b>Apple</b><span>AAPL · NASDAQ</span></button
+            ><button data-s="INFY.NS">
+              <b>Infosys</b><span>INFY.NS · NSE</span></button
+            ><button data-s="HDFCBANK.NS">
+              <b>HDFC Bank</b><span>HDFCBANK.NS · NSE</span>
+            </button>
+          </div>
+        </aside>
+        <div class="research">
+          <div id="notice" role="status"></div>
+          <div id="result"></div>
+        </div>
       </div>
-      <div id="notice" role="status"></div>
-      <div id="result"></div>
     </main>
     <footer>
       <b>Signal Ledger</b

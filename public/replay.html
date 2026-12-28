@@ -6,22 +6,25 @@
     <meta name="theme-color" content="#142820" />
     <title>Signal Ledger — equity research desk</title>
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="/workspace.css" />
   </head>
-  <body>
-    <header>
-      <a href="/" class="brand"
-        ><span class="mark" aria-hidden="true">▥</span> Signal Ledger</a
-      ><span class="status"><i></i> Historical simulation</span>
+  <body class="lab-page">
+    <header class="topbar">
+      <a class="identity" href="/" aria-label="Signal Ledger home"
+        ><span class="monogram" aria-hidden="true"><i></i><i></i><i></i></span
+        >Signal Ledger</a
+      >
+      <div class="product-nav" aria-label="Workspace">
+        <a href="/">Stock scanner</a
+        ><a href="/replay.html#desk" aria-current="page">Backtest lab</a>
+      </div>
+      <a class="guide" href="/replay.html#method">Methodology ↗</a>
     </header>
     <main>
       <div class="mast">
         <div>
-          <div class="kicker">EQUITIES RESEARCH &nbsp; / &nbsp; US MARKET</div>
-          <h1>Decision desk<span>.</span></h1>
-          <p>
-            Replay five-factor stock decisions and inspect the evidence behind
-            each trade.
-          </p>
+          <h1>Backtest lab</h1>
+          <p>Historical US equities · Four instruments · Paper simulation</p>
         </div>
         <div class="filters">
           <label
@@ -40,7 +43,7 @@
         </div>
       </div>
       <nav aria-label="Research views">
-        <a href="/">Stock scanner</a><a href="#desk">Decision desk</a><a href="#lab">Factor lab</a
+        <a href="#desk">Decision desk</a><a href="#lab">Factor lab</a
         ><a href="#ledger">Trade ledger</a><a href="#method">Method</a>
       </nav>
       <div id="app" aria-live="polite">Loading the historical record…</div>

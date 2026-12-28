@@ -90,6 +90,7 @@ async function lookup(q, submit = false) {
   }
   options(items);
 }
+$("query").onfocus = () => $("query").select();
 $("query").oninput = () => {
   clearMenu();
   const q = $("query").value.trim();
@@ -170,10 +171,10 @@ function plot() {
     pad = (max - min) * 0.09 || max * 0.01,
     lo = min - pad,
     hi = max + pad;
-  const w = 700,
+  const w = Math.max(280, Math.round($("plot").clientWidth)),
     h = 196,
     left = 59,
-    right = 690,
+    right = w - 9,
     top = 8,
     bottom = 143;
   const x = (i) => left + ((right - left) * i) / Math.max(1, series.length - 1);
@@ -193,7 +194,7 @@ function plot() {
         Math.max(1, ((right - left) / series.length) * 0.65) +
         '" height="' +
         (22 * (b.volume || 0)) / maxVolume +
-        '" fill="#427461"/>',
+        '" fill="#acaac6"/>',
     )
     .join("");
   const grid = Array.from({ length: 4 }, (_, i) => {
@@ -205,7 +206,7 @@ function plot() {
       y(n) +
       "H" +
       right +
-      '" stroke="#34433e" stroke-dasharray="2 5"/><text x="1" y="' +
+      '" stroke="#d9d9e3" stroke-dasharray="2 5"/><text x="1" y="' +
       (y(n) + 3) +
       '">' +
       n.toLocaleString("en-US", { maximumFractionDigits: 1 }) +
@@ -213,7 +214,9 @@ function plot() {
     );
   }).join("");
   $("plot").innerHTML =
-    '<svg class="plot" viewBox="0 0 700 196" role="img" aria-label="Daily closing prices and trading volume"><defs><linearGradient id="fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#aee391" stop-opacity=".23"/><stop offset="1" stop-color="#aee391" stop-opacity=".01"/></linearGradient></defs>' +
+    '<svg class="plot" viewBox="0 0 ' +
+    w +
+    ' 196" role="img" aria-label="Daily closing prices and trading volume"><defs><linearGradient id="fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7870cb" stop-opacity=".23"/><stop offset="1" stop-color="#7870cb" stop-opacity=".01"/></linearGradient></defs>' +
     grid +
     '<path d="' +
     path +
@@ -225,7 +228,7 @@ function plot() {
     left +
     'Z" fill="url(#fill)"/><path d="' +
     path +
-    '" fill="none" stroke="#cbef9d" stroke-width="2.4"/>' +
+    '" fill="none" stroke="#524ca8" stroke-width="2.4"/>' +
     volume +
     '<text x="' +
     left +
@@ -235,8 +238,10 @@ function plot() {
     right +
     '" y="194" text-anchor="end">' +
     series.at(-1).date +
-    '</text><path id="cross" stroke="#b9c9b5" stroke-dasharray="2 2"/></svg>';
+    '</text><path id="cross" stroke="#79788e" stroke-dasharray="2 2"/></svg>';
+  let selected = series.length - 1;
   const describe = (i) => {
+    selected = i;
     const b = series[i];
     $("point").textContent =
       b.date +
@@ -247,6 +252,17 @@ function plot() {
     $("cross").setAttribute("d", "M" + x(i) + " 7V178");
   };
   describe(series.length - 1);
+  $("plot").onkeydown = (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      describe(
+        Math.min(
+          series.length - 1,
+          Math.max(0, selected + (e.key === "ArrowRight" ? 1 : -1)),
+        ),
+      );
+    }
+  };
   $("plot").onpointermove = (e) => {
     const r = $("plot").getBoundingClientRect();
     describe(
@@ -262,9 +278,11 @@ function plot() {
       ),
     );
   };
-  document
-    .querySelectorAll("[data-range]")
-    .forEach((b) => b.classList.toggle("active", +b.dataset.range === range));
+  document.querySelectorAll("[data-range]").forEach((b) => {
+    const active = +b.dataset.range === range;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
 }
 function draw(d) {
   const evidence = facts(d),
@@ -311,93 +329,50 @@ function draw(d) {
     timeStyle: "short",
   });
   const sim = d.replay;
-  $("result").innerHTML =
-    '<div class="grid"><section class="card"><div class="tools"><div><span class="symbol">' +
-    esc(d.symbol) +
-    "</span> <small>" +
-    esc(d.exchange) +
-    '</small></div><button class="quiet" id="refresh">↻ Refresh quote</button></div><h2>' +
-    esc(d.name) +
-    '</h2><div class="quote-line"><b class="price">' +
-    fmt(d.quote, d.currency) +
-    "</b>" +
-    (d.change === null
+  const ticks = Array.from({ length: 6 }, (_, i) => {
+    const angle = (Math.PI * i) / 5,
+      x = Math.cos(angle),
+      y = Math.sin(angle);
+    return `<line x1="${50 - 36 * x}" y1="${48 - 36 * y}" x2="${50 - 41 * x}" y2="${48 - 41 * y}" stroke="#c8c5da"/>`;
+  }).join("");
+  const angle = (Math.PI * f.score) / 5;
+  const dial = `<svg class="dial" viewBox="0 0 100 55" aria-hidden="true"><path d="M9 48a41 41 0 0 1 82 0" fill="none" stroke="#595874" stroke-width="8"/><path d="M9 48a41 41 0 0 1 82 0" fill="none" stroke="#aea7f3" stroke-width="8" pathLength="5" stroke-dasharray="${f.score} 6"/>${ticks}<path d="M50 48L${50 - 32 * Math.cos(angle)} ${48 - 32 * Math.sin(angle)}" stroke="white" stroke-width="2.5"/><circle cx="50" cy="48" r="4" fill="white"/></svg>`;
+  const periods = [
+    [21, "1M"],
+    [63, "3M"],
+    [126, "6M"],
+    [252, "1Y"],
+  ]
+    .map(
+      ([n, t]) =>
+        `<button data-range="${n}" aria-label="Show ${t} price history">${t}</button>`,
+    )
+    .join("");
+  const change =
+    d.change === null
       ? ""
-      : '<b class="' +
-        (d.change >= 0 ? "gain" : "loss") +
-        '">' +
-        pct(d.change) +
-        "</b>") +
-    '</div><p class="meta">Quote ' +
-    esc(instant) +
-    " · " +
-    esc(d.timezone) +
-    ' · May be delayed</p><div id="plot"></div><div class="legend"><span id="point"></span><div class="ranges">' +
-    [
-      [21, "1M"],
-      [63, "3M"],
-      [126, "6M"],
-      [252, "1Y"],
-    ]
-      .map(([n, t]) => '<button data-range="' + n + '">' + t + "</button>")
-      .join("") +
-    '</div></div></section><section class="card decision"><small>Five-factor conclusion</small><h2>' +
-    verdict +
-    "</h2><p>" +
-    esc(reasoning) +
-    '</p><div class="votes">' +
-    f.votes.map((v) => '<i class="' + (v ? "yes" : "") + '"></i>').join("") +
-    '</div><span class="meta">' +
-    f.score +
-    " / 5 positive factors · Close of " +
-    esc(d.asOf) +
-    "</span><hr><small>What would change the call?</small><p>" +
-    esc(review) +
-    '</p><hr><p class="meta">Model stop distance for a hypothetical new entry <b>' +
-    (100 * f.stop).toFixed(2) +
-    '%</b>. Gaps can exceed this distance.</p></section></div><section class="section"><div class="section-head"><h2>Evidence behind the call</h2><small>Completed daily sessions</small></div><div class="facts">' +
-    evidence
-      .map(
-        ([name, val, note], i) =>
-          '<article class="card fact"><small class="' +
-          (f.votes[i] ? "pass" : "miss") +
-          '">' +
-          (f.votes[i] ? "● Pass" : "○ Miss") +
-          "</small><h3>" +
-          name +
-          "</h3><strong>" +
-          esc(val) +
-          "</strong><p>" +
-          esc(note) +
-          "</p></article>",
-      )
-      .join("") +
-    "</div></section>" +
-    (sim
-      ? '<section class="section card"><div class="section-head"><h2>How the rule performed on ' +
-        esc(d.symbol) +
-        "</h2><small>" +
-        sim.sessions +
-        ' sessions · historical simulation</small></div><div class="stats">' +
-        [
-          ["Strategy return", pct(sim.ret)],
-          ["Buy & hold", pct(sim.benchmark)],
-          ["Max drawdown", (sim.dd * 100).toFixed(2) + "%"],
-          ["Closed trades", sim.trades],
-        ]
-          .map(
-            ([k, v]) => "<div><small>" + k + "</small><b>" + v + "</b></div>",
-          )
-          .join("") +
-        "</div><p>" +
-        esc(sim.start) +
-        " to " +
-        esc(sim.end) +
-        ' · 10,000 units of starting currency · next-close fills · 0.10% per side · 50% position cap. Reference basket chosen by market. <a href="/replay.html#method">Strategy rules ↗</a></p></section>'
-      : "") +
-    '<p class="meta section">Source: <a href="https://finance.yahoo.com/quote/' +
-    encodeURIComponent(d.symbol) +
-    '/">Yahoo Finance ↗</a> · Quotes checked every minute while visible. Signals use adjusted closes shared by the stock, index and three reference stocks. Chart shows reported closes.</p>';
+      : `<b class="${d.change >= 0 ? "gain" : "loss"}">${pct(d.change)}</b>`;
+  const metrics = sim
+    ? [
+        ["Strategy return", pct(sim.ret)],
+        ["Buy & hold", pct(sim.benchmark)],
+        ["Max drawdown", (sim.dd * 100).toFixed(2) + "%"],
+        ["Closed trades", sim.trades],
+      ]
+    : [];
+  const summary = sim
+    ? `<section class="section simulation"><div class="section-head"><h2>Historical performance</h2><small>${esc(d.symbol)} · ${sim.sessions} sessions</small></div><div class="stats">${metrics.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div><p>${esc(sim.start)} to ${esc(sim.end)} · 10,000 units of starting currency · next-close fills · 0.10% per side · 50% position cap. <a href="/replay.html#method">Strategy rules ↗</a></p></section>`
+    : "";
+  $("result").innerHTML =
+    `<div class="grid"><section class="card instrument"><div class="tools"><div><span class="symbol">${esc(d.symbol)}</span><small>${esc(d.exchange)} · ${esc(d.currency)}</small></div><button class="quiet" id="refresh">↻ Refresh</button></div><h2>${esc(d.name)}</h2><div class="quote-line"><b class="price">${fmt(d.quote, d.currency)}</b>${change}</div><p class="meta">${esc(instant)} · ${esc(d.timezone)} · May be delayed</p><a class="mobile-verdict" href="#decision">Daily signal <b>${verdict} ↓</b></a><div class="chart-tools"><b>Price &amp; volume</b><div class="ranges">${periods}</div></div><div id="plot" tabindex="0" aria-label="Price history. Use left and right arrows to inspect daily closes."></div><div class="legend"><span id="point"></span></div></section>
+  <section class="card decision" id="decision"><small>Daily entry signal</small><h2>${verdict}</h2><p>${esc(reasoning)}</p><div class="scorebox">${dial}<div><b>${f.score} of 5 factors pass</b><span class="meta">Close of ${esc(d.asOf)}</span></div></div><small>What changes the call?</small><p class="review">${esc(review)}</p><div class="riskline"><span>Modeled stop distance<br>Gaps can exceed this level.</span><b>${(100 * f.stop).toFixed(2)}%</b></div></section></div>
+  <section class="section"><div class="section-head"><h2>Factor evidence</h2><small>Latest aligned close · ${esc(d.asOf)}</small></div><div class="facts">${evidence.map(([name, val, note], i) => `<article class="fact"><h3>${esc(name)}</h3><strong>${esc(val)}</strong><p>${esc(note)}</p><small class="${f.votes[i] ? "pass" : "miss"}">${f.votes[i] ? "✓ Pass" : "− Miss"}</small></article>`).join("")}</div></section>${summary}
+  <p class="meta section">Source: <a href="https://finance.yahoo.com/quote/${encodeURIComponent(d.symbol)}/">Yahoo Finance ↗</a> · Quotes checked every minute while visible. Signals use adjusted closes shared by the stock, index and three reference stocks. Chart shows reported closes.</p>`;
+  document
+    .querySelectorAll("[data-s]")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.s === d.symbol)),
+    );
   $("refresh").onclick = () => load(d.symbol, true);
   document.querySelectorAll("[data-range]").forEach(
     (b) =>
@@ -408,11 +383,22 @@ function draw(d) {
   );
   plot();
 }
+let lastChartWidth = 0;
+new ResizeObserver(() => {
+  const width = $("plot")?.clientWidth;
+  if (research && width && width !== lastChartWidth) {
+    lastChartWidth = width;
+    plot();
+  }
+}).observe($("result"));
 async function load(symbol, refresh = false) {
   const id = ++requestId;
   clearMenu();
   pending = symbol;
   if (!refresh) {
+    document
+      .querySelectorAll("[data-s]")
+      .forEach((b) => b.setAttribute("aria-pressed", "false"));
     $("query").value = symbol;
     research = null;
     range = 63;

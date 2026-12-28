@@ -68,7 +68,7 @@ function chart() {
       y(v) +
       " H" +
       (w - r) +
-      '" stroke="#d7dfd2" stroke-dasharray="3 4"/><text x="2" y="' +
+      '" stroke="#d7d8de" stroke-dasharray="3 4"/><text x="2" y="' +
       (y(v) + 4) +
       '">$' +
       (v / 1000).toFixed(1) +
@@ -81,15 +81,15 @@ function chart() {
     h +
     '" role="img" aria-label="Strategy and buy-and-hold equity in US dollars" fill="#59675d" font-size="11" font-family="monospace">' +
     grid +
-    '<path fill="none" stroke="#b76e43" stroke-width="1.8" d="' +
+    '<path fill="none" stroke="#988058" stroke-width="1.8" d="' +
     line("benchmark") +
-    '"/><path fill="none" stroke="#29754e" stroke-width="2.7" d="' +
+    '"/><path fill="none" stroke="#524ca8" stroke-width="2.7" d="' +
     line("equity") +
     '"/><g id="cursor"><path d="M0 ' +
     t +
     " V" +
     (h - b) +
-    '" stroke="#354e40" stroke-dasharray="4 3"/><circle id="dot" r="4" fill="#1b5639"/></g><text x="' +
+    '" stroke="#354e40" stroke-dasharray="4 3"/><circle id="dot" r="4" fill="#524ca8"/></g><text x="' +
     l +
     '" y="' +
     (h - 4) +

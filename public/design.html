@@ -5,61 +5,75 @@
     content="width=device-width,initial-scale=1"
   /><title>Signal Ledger | Design and AI log</title
   ><link rel="stylesheet" href="./style.css" />
-  <main class="method">
-    <div class="mast">
-      <div>
-        <div class="kicker">Dumroo · System design</div>
-        <h1>Signal Ledger<span>.</span></h1>
+  <link rel="stylesheet" href="/workspace.css" />
+  <body class="lab-page design-page">
+    <header class="topbar">
+      <a class="identity" href="/" aria-label="Signal Ledger home"
+        ><span class="monogram" aria-hidden="true"><i></i><i></i><i></i></span
+        >Signal Ledger</a
+      >
+      <div class="product-nav" aria-label="Workspace">
+        <a href="/">Stock scanner</a
+        ><a href="/replay.html#desk">Backtest lab</a>
       </div>
-    </div>
-    <section class="card method">
-      <h3>Why build this?</h3>
-      <p>
-        A student evaluating a paid stock tip deserves to see the rule,
-        evidence, cost and historical downside. The scanner looks up US and NSE
-        stocks by name or ticker, timestamps the quote and explains its entry
-        decision using completed daily closes. A separate US-stock replay
-        preserves the original evaluation. A factor-removal lab tests how much
-        the result depended on each vote.
-      </p>
-      <h3>How it works</h3>
-      <p>
-        Trend, market-relative momentum, peer breadth, path efficiency and shock
-        recovery each cast one vote. Shock recovery came from asking whether a
-        rebound actually repaired the largest daily fall in the last month. Four
-        votes permit a long entry. Two or fewer exit. A volatility stop sizes
-        risk, and a drawdown lock freezes entries. Every signal waits one
-        session to fill.
-      </p>
-      <h3>Evidence and limitations</h3>
-      <p>
-        The rule commit preceded holdout evaluation. From 2014 to March 2016 the
-        MSFT simulation returned 4.24% net and hit its monthly target once in 27
-        periods. Sparse signals and capped exposure can trail a rising stock.
-        The small survivor universe, adjustment uncertainty, daily fills and a
-        single historical holdout limit generalization. Stop losses can
-        overshoot.
-      </p>
-      <h3>What we left out</h3>
-      <p>
-        Live brokerage and options need execution data beyond the brief.
-        Language-model price predictions would make receipts harder to
-        reproduce. The scanner uses exchange-stamped Yahoo Finance data, which
-        can be delayed or unavailable. The archived holdout uses a fixed
-        snapshot for reproducibility.
-      </p>
-      <h3>AI log</h3>
-      <p>
-        Codex extracted the brief, sourced the public price file, implemented
-        the engine and interface, generated the report and ran verification. The
-        first version exposed only fixed simulations. After user feedback, Codex
-        built ticker lookup, exchange selection and a stock-specific backtest,
-        then verified US and NSE searches on production. We rejected the
-        proposed claim of better returns than paid advisers because the dataset
-        cannot test it. The final session is explicitly labeled closed to avoid
-        displaying an unfillable entry.
-      </p>
-      <a href="./">Open the research desk →</a>
-    </section>
-  </main>
+      <a class="guide" href="/replay.html#method">Methodology ↗</a>
+    </header>
+    <main class="method">
+      <div class="mast">
+        <div>
+          <div class="kicker">Dumroo · System design</div>
+          <h1>Signal Ledger<span>.</span></h1>
+        </div>
+      </div>
+      <section class="card method">
+        <h3>Why build this?</h3>
+        <p>
+          A student evaluating a paid stock tip deserves to see the rule,
+          evidence, cost and historical downside. The scanner looks up US and
+          NSE stocks by name or ticker, timestamps the quote and explains its
+          entry decision using completed daily closes. A separate US-stock
+          replay preserves the original evaluation. A factor-removal lab tests
+          how much the result depended on each vote.
+        </p>
+        <h3>How it works</h3>
+        <p>
+          Trend, market-relative momentum, peer breadth, path efficiency and
+          shock recovery each cast one vote. Shock recovery came from asking
+          whether a rebound actually repaired the largest daily fall in the last
+          month. Four votes permit a long entry. Two or fewer exit. A volatility
+          stop sizes risk, and a drawdown lock freezes entries. Every signal
+          waits one session to fill.
+        </p>
+        <h3>Evidence and limitations</h3>
+        <p>
+          The rule commit preceded holdout evaluation. From 2014 to March 2016
+          the MSFT simulation returned 4.24% net and hit its monthly target once
+          in 27 periods. Sparse signals and capped exposure can trail a rising
+          stock. The small survivor universe, adjustment uncertainty, daily
+          fills and a single historical holdout limit generalization. Stop
+          losses can overshoot.
+        </p>
+        <h3>What we left out</h3>
+        <p>
+          Live brokerage and options need execution data beyond the brief.
+          Language-model price predictions would make receipts harder to
+          reproduce. The scanner uses exchange-stamped Yahoo Finance data, which
+          can be delayed or unavailable. The archived holdout uses a fixed
+          snapshot for reproducibility.
+        </p>
+        <h3>AI log</h3>
+        <p>
+          Codex extracted the brief, sourced the public price file, implemented
+          the engine and interface, generated the report and ran verification.
+          The first version exposed only fixed simulations. After user feedback,
+          Codex built ticker lookup, exchange selection and a stock-specific
+          backtest, then verified US and NSE searches on production. We rejected
+          the proposed claim of better returns than paid advisers because the
+          dataset cannot test it. The final session is explicitly labeled closed
+          to avoid displaying an unfillable entry.
+        </p>
+        <a href="./">Open the research desk →</a>
+      </section>
+    </main>
+  </body>
 </html>
