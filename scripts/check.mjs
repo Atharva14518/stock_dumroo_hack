@@ -46,13 +46,41 @@ console.log("Passed checks across four stocks and both evaluation windows.");
 // A sharp overnight loss can overshoot a closing stop. The next fill exits,
 // and a breached portfolio limit must keep all later sessions in cash.
 const rising = rows.slice(0, 80).map((row, i) => ({
-  ...row, MSFT:100+i, AAPL:100+i, IBM:100+i, SBUX:100+i, GSPC:100
+  ...row,
+  MSFT: 100 + i,
+  AAPL: 100 + i,
+  IBM: 100 + i,
+  SBUX: 100 + i,
+  GSPC: 100,
 }));
-for (const [shock, reason] of [[0.91,'Closing stop breached'],[0.4,'Portfolio drawdown limit']]) {
-  const series = rising.map((r, i) => ({...r,MSFT:r.MSFT*(i===52?shock:1)}));
-  const trial = simulate(series,'MSFT',49,79);
-  assert.equal(trial.trades[0].entry,series[50].Date);
-  assert.equal(trial.trades[0].exit,series[53].Date);
-  assert.equal(trial.trades[0].why,reason);
-  if (shock===0.4) assert.ok(trial.receipts.slice(4).every(d=>d.halt && d.qty===0));
+for (const [shock, reason] of [
+  [0.91, "Closing stop breached"],
+  [0.4, "Portfolio drawdown limit"],
+]) {
+  const series = rising.map((r, i) => ({
+    ...r,
+    MSFT: r.MSFT * (i === 52 ? shock : 1),
+  }));
+  const trial = simulate(series, "MSFT", 49, 79);
+  assert.equal(trial.trades[0].entry, series[50].Date);
+  assert.equal(trial.trades[0].exit, series[53].Date);
+  assert.equal(trial.trades[0].why, reason);
+  if (shock === 0.4)
+    assert.ok(trial.receipts.slice(4).every((d) => d.halt && d.qty === 0));
 }
+
+// Arbitrary searched tickers must use their three market reference stocks.
+// Renaming a stock and its market basket preserves every historical decision.
+const basket = ["REF1", "REF2", "REF3"];
+const renamed = rows.map((r) => ({
+  Date: r.Date,
+  EXAMPLE: r.MSFT,
+  REF1: r.IBM,
+  REF2: r.SBUX,
+  REF3: r.AAPL,
+  GSPC: r.GSPC,
+}));
+assert.deepEqual(
+  simulate(renamed, "EXAMPLE", split, rows.length - 1, -1, basket),
+  simulate(rows, "MSFT", split, rows.length - 1),
+);

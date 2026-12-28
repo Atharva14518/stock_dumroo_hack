@@ -94,7 +94,14 @@ export function signal(rows, i, symbol, omit = -1, universe = symbols) {
     ),
   };
 }
-export function simulate(rows, symbol, start, end, omit = -1, universe = symbols) {
+export function simulate(
+  rows,
+  symbol,
+  start,
+  end,
+  omit = -1,
+  universe = symbols,
+) {
   const p = policy;
   let cash = p.initial,
     qty = 0,
