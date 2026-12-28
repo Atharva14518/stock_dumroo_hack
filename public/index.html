@@ -1,54 +1,7 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#142820" />
-    <title>Signal Ledger — equity research desk</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <header>
-      <a href="#desk" class="brand"
-        ><span class="mark" aria-hidden="true">▥</span> Signal Ledger</a
-      ><span class="status"><i></i> Historical simulation</span>
-    </header>
-    <main>
-      <div class="mast">
-        <div>
-          <div class="kicker">EQUITIES RESEARCH &nbsp; / &nbsp; US MARKET</div>
-          <h1>Decision desk<span>.</span></h1>
-          <p>
-            Replay five-factor stock decisions and inspect the evidence behind
-            each trade.
-          </p>
-        </div>
-        <div class="filters">
-          <label
-            >Instrument<select id="symbol">
-              <option value="MSFT">MSFT · Microsoft</option>
-              <option value="AAPL">AAPL · Apple</option>
-              <option value="IBM">IBM · IBM</option>
-              <option value="SBUX">SBUX · Starbucks</option>
-            </select></label
-          ><label
-            >Evaluation window<select id="period">
-              <option value="test">Final holdout</option>
-              <option value="dev">Development</option>
-            </select></label
-          >
-        </div>
-      </div>
-      <nav aria-label="Research views">
-        <a href="#desk">Decision desk</a><a href="#lab">Factor lab</a
-        ><a href="#ledger">Trade ledger</a><a href="#method">Method</a>
-      </nav>
-      <div id="app" aria-live="polite">Loading the historical record…</div>
-    </main>
-    <footer>
-      <b>Signal Ledger</b
-      ><span>Historical research · USD · Paper positions only</span>
-    </footer>
-    <script type="module" src="./app.mjs"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1b19"><title>Signal Ledger · Stock research terminal</title><link rel="stylesheet" href="/terminal.css"></head>
+<body><header><a class="brand" href="/"><span class="logo" aria-hidden="true">▥</span> Signal Ledger</a><nav><a class="active" href="/">Stock scanner</a><a href="/replay.html#desk">Backtest lab ↗</a></nav></header>
+<main><div class="intro"><div><small>EQUITY RESEARCH &nbsp; / &nbsp; US + INDIA</small><h1>Stock scanner<span>.</span></h1></div><p>Look up a company. See its price, the case for entry, and what could change the call.</p></div>
+<section class="searchbar"><form id="search"><span class="glass" aria-hidden="true"></span><input type="search" id="query" aria-label="Company name or stock ticker" autocomplete="off" placeholder="Search a company or ticker, e.g. Infosys or NVDA"><button>Analyze stock <span>↗</span></button></form><div id="matches" hidden></div></section>
+<div class="quick"><small>QUICK LOOK</small><button data-s="RELIANCE.NS">Reliance</button><button data-s="NVDA">NVIDIA</button><button data-s="AAPL">Apple</button><button data-s="INFY.NS">Infosys</button><button data-s="HDFCBANK.NS">HDFC Bank</button></div><div id="notice" role="status"></div><div id="result"></div>
+</main><footer><b>Signal Ledger</b><span>Daily-close research signals · Paper trading only</span><a href="/replay.html#method">Method ↗</a></footer><script type="module" src="/scanner.mjs"></script></body></html>

@@ -44,13 +44,13 @@ export function parse(csv) {
     return row;
   });
 }
-export function signal(rows, i, symbol, omit = -1) {
+export function signal(rows, i, symbol, omit = -1, universe = symbols) {
   const price = rows[i][symbol],
     window = rows.slice(i - 49, i + 1);
   const ratio = (key, days) => rows[i][key] / rows[i - days][key] - 1;
   const trend = price / (window.reduce((s, r) => s + r[symbol], 0) / 50) - 1;
   const relative = ratio(symbol, 20) - ratio("GSPC", 20);
-  const peers = symbols.filter((k) => k !== symbol && ratio(k, 10) > 0).length;
+  const peers = universe.filter((k) => k !== symbol && ratio(k, 10) > 0).length;
   let path = 0,
     worst = Infinity,
     level = price,
@@ -94,7 +94,7 @@ export function signal(rows, i, symbol, omit = -1) {
     ),
   };
 }
-export function simulate(rows, symbol, start, end, omit = -1) {
+export function simulate(rows, symbol, start, end, omit = -1, universe = symbols) {
   const p = policy;
   let cash = p.initial,
     qty = 0,
@@ -161,7 +161,7 @@ export function simulate(rows, symbol, start, end, omit = -1) {
     const draw = 1 - equity / peak;
     dd = Math.max(dd, draw);
     if (draw >= p.halt) halt = true;
-    const f = signal(rows, i, symbol, omit);
+    const f = signal(rows, i, symbol, omit, universe);
     let side = "Stay out",
       why = "Entry needs 80% positive votes.";
     if (qty) {
